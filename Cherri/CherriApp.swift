@@ -50,6 +50,38 @@ struct ActionSearchCommands: Commands {
     }
 }
 
+/// Sends the editor's native find bar actions down the responder chain. The text view reads which action to
+/// perform from the tag of the sender, the way the AppKit Find menu does.
+struct FindCommands: Commands {
+    var body: some Commands {
+        CommandGroup(after: .textEditing) {
+            Menu("Find") {
+                findButton("Find...", action: .showFindInterface, key: "f", modifiers: [.command])
+                findButton("Find and Replace...", action: .showReplaceInterface, key: "f", modifiers: [.command, .option])
+                findButton("Find Next", action: .nextMatch, key: "g", modifiers: [.command])
+                findButton("Find Previous", action: .previousMatch, key: "g", modifiers: [.command, .shift])
+                findButton("Use Selection for Find", action: .setSearchString, key: "e", modifiers: [.command])
+            }
+        }
+    }
+
+    private func findButton(_ title: String,
+                            action: NSTextFinder.Action,
+                            key: KeyEquivalent,
+                            modifiers: EventModifiers) -> some View {
+        Button(title) {
+            performFindAction(action)
+        }
+        .keyboardShortcut(key, modifiers: modifiers)
+    }
+
+    private func performFindAction(_ action: NSTextFinder.Action) {
+        let sender = NSMenuItem()
+        sender.tag = action.rawValue
+        NSApp.sendAction(#selector(NSResponder.performTextFinderAction(_:)), to: nil, from: sender)
+    }
+}
+
 @main
 struct CherriApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
@@ -73,6 +105,7 @@ struct CherriApp: App {
                 .keyboardShortcut("r", modifiers: [.command])
                 .disabled((editorController.currentContentView == nil))
             }
+            FindCommands()
             ActionSearchCommands()
             CommandGroup(replacing: .help) {
                 Link("Documentation Site", destination: URL(string: "https://cherrilang.org/language/")!)
