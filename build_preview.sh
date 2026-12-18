@@ -8,7 +8,10 @@ hash -r cp
 
 cd "$(dirname "$0")"
 
-git submodule update --init --recursive Cherri/PreviewShortcut
+# Updating an existing checkout would reset a newly pulled preview to the pinned commit.
+if [ ! -f Cherri/PreviewShortcut/package.json ]; then
+    git submodule update --init --recursive Cherri/PreviewShortcut
+fi
 
 # Build outside the repo: node_modules is thousands of files, which stalls folders synced by iCloud.
 build_directory="$(mktemp -d)"
