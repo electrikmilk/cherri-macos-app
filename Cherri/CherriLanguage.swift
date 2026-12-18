@@ -9,7 +9,8 @@ import Foundation
 import LanguageSupport
 
 let cherriKeywords = [
-    "const", "if", "else", "repeat", "for", "in", "menu", "item", "action", "function", "copy", "paste"
+    "const", "if", "else", "repeat", "for", "in", "menu", "item", "action", "function", "copy", "paste",
+    "default", "internal", "app", "toggleSet"
 ]
 
 let cherriPragmas = ["#define", "#question", "#include", "#import", "#ref", "#trigger"]
@@ -17,7 +18,7 @@ let cherriPragmas = ["#define", "#question", "#include", "#import", "#ref", "#tr
 // Emitted as reserved operators, the only other fixed-lexeme token kind, so they get the theme's
 // symbolColour instead of sharing the keyword color with pragmas.
 let cherriDefinitionKeywords = [
-    "name", "color", "glyph", "inputs", "outputs", "from", "version", "mac", "noinput", "quickactions"
+    "name", "color", "glyph", "inputs", "outputs", "from", "version", "mac", "!mac", "noinput", "quickactions"
 ]
 
 let cherriNoInputKeywords = ["stopwith", "askfor", "getclipboard"]
@@ -32,10 +33,10 @@ let cherriBooleans = ["true", "false"]
 
 // Booleans and global variables are emitted as number tokens. Every other regex-driven token kind already has a
 // Cherri-specific color, so they share the theme's numberColour (orange) instead of the keyword color.
-private let cherriNumberRegex = /[0-9]+(?:\.[0-9]+)?|\b(?:true|false|ShortcutInput|CurrentDate|Clipboard|Device|Ask|RepeatItem|RepeatIndex)\b/
+private let cherriNumberRegex = /[0-9]+(?:\.[0-9]+)?|\b(?:true|false|ShortcutInput|CurrentDate|CurrentApp|Clipboard|Device|Ask|RepeatItem|RepeatIndex)\b/
 
 // A bare / is excluded when it starts a comment (// or /*).
-private let cherriOperatorRegex = /[+\-*\/]=|[=!]=|<=|>=|<>|&&|\|\||\.\.\.|[=+\-*%<>]|\/(?![\/*])/
+private let cherriOperatorRegex = /[+\-*\/]=|[=!]=|<=|>=|<>|&&|\|\||\.\.\.|\?\?|[=+\-*%<>?]|\/(?![\/*])/
 
 // Actions and user functions are both called as name(...). CodeEditorView has no token kind for function
 // calls and Cherri has no character literals, so calls are emitted as the character token and given their
