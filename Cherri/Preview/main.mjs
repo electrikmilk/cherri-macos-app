@@ -25545,6 +25545,7 @@ var Mp = !1, Np = {
 	automations;
 	variables;
 	framework7;
+	darkColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 	constructor(e) {
 		this.selector = e.selector ?? "#shortcut-preview", this.name = e.name ?? null, this.url = e.url ?? null, this.data = e.data ?? null, this.header = e.header ?? !0, this.meta = e.meta ?? !0, this.automations = e.automations ?? !0, this.variables = e.variables ?? !1, this.framework7 = e.framework7 ?? new Dp({ theme: "ios" }), e.framework7 && Np.debug("Inherited Framework7 instance."), this.data ? this.preview() : this.url ? this.loadURL() : Np.fail("Missing `data` or `url` option.");
 	}
@@ -25574,7 +25575,7 @@ var Mp = !1, Np = {
 		}
 		this.data.WFWorkflowActions && Lt(this.data.WFWorkflowActions), Op.innerHTML = "";
 		let e = o("sp-container ios");
-		if (Bt(e), It(), this.variables && this.data.WFWorkflowActions && this.data.WFWorkflowActions.length !== 0 && cn(this.data.WFWorkflowActions), this.meta && (ln(this.data), this.framework7.toolbar.init(e.querySelector(".sp-modal .tabbar"))), this.header) {
+		if (Bt(e), e.classList.toggle("dark", this.darkColorScheme.matches), this.darkColorScheme.onchange = ({ matches: t }) => e.classList.toggle("dark", t), It(), this.variables && this.data.WFWorkflowActions && this.data.WFWorkflowActions.length !== 0 && cn(this.data.WFWorkflowActions), this.meta && (ln(this.data), this.framework7.toolbar.init(e.querySelector(".sp-modal .tabbar"))), this.header) {
 			let e = o("sp-header"), t = o("shortcut-icon s64");
 			if (this.data.WFWorkflowIcon) {
 				let e = this.data.WFWorkflowIcon.WFWorkflowIconStartColor, n = this.data.WFWorkflowIcon.WFWorkflowIconGlyphNumber;
