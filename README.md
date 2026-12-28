@@ -66,17 +66,25 @@ If you have previews on, it shows the contents of the file.
 
 ## How to run
 
+### Releases
+
+Download the latest release from the releases page here on the repo.
+
+Keep in mind, the app is not notarized. If macOS blocks it on first launch, right-click the app and choose **Open**. If it continues to give issues, go to Settings > Privacy and Security > Scroll down and choose **Open Anyway**.
+
+### Build from Source
+
 ```bash
 git clone --recursive https://github.com/electrikmilk/cherri-macos-app.git Cherri
 ```
 
-### Requirements
+#### Requirements
 
 - XCode - Download from the Mac App Store.
 - Go - Install from Homebrew or [go.dev](https://go.dev/dl/).
 - Node.js and Yarn - Only needed to update the preview.
 
-### Run
+#### Run
 
 1. Open `Cherri/Cherri.xcodeproj` in XCode.
 2. Click the play icon button to build the project after it has been indexed.
